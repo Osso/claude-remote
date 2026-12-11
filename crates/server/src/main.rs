@@ -5,7 +5,7 @@ mod tls;
 use anyhow::Result;
 use clap::Parser;
 use claude_remote_common::Config;
-use rustls::crypto::ring::default_provider;
+use rustls::crypto::aws_lc_rs::default_provider;
 use std::sync::Arc;
 use std::time::Instant;
 use tokio::sync::mpsc;

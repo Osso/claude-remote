@@ -3,7 +3,7 @@ use clap::{Parser, Subcommand};
 use claude_remote_client::Connection;
 use claude_remote_common::Config;
 use claude_remote_protocol::{Request, Response};
-use rustls::crypto::ring::default_provider;
+use rustls::crypto::aws_lc_rs::default_provider;
 use std::io::{self, BufRead, Write};
 use tracing_subscriber::EnvFilter;
 

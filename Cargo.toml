@@ -19,7 +19,7 @@ base64 = "0.22"
 
 # TLS/Crypto
 ring = "0.17"
-rustls = { version = "0.23", default-features = false, features = ["std", "tls12", "ring"] }
+rustls = { version = "0.23", default-features = false, features = ["std", "tls12", "aws_lc_rs"] }
 rustls-pemfile = "2"
 tokio-rustls = "0.26"
 

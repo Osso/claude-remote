@@ -2,7 +2,7 @@
 
 use anyhow::Result;
 use claude_remote_common::{CertManager, Config};
-use rustls::crypto::ring::default_provider;
+use rustls::crypto::aws_lc_rs::default_provider;
 use std::sync::Once;
 
 static INIT: Once = Once::new();
