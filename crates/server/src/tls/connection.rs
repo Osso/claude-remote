@@ -293,15 +293,16 @@ async fn handle_prompt<W: AsyncWrite + Unpin>(
 
     while let Some(output) = rx.recv().await {
         let is_result = output.is_result();
-        if let Some(text) = output.text() {
-            if !text.is_empty() && !is_result {
-                let _ = ctx
-                    .activity_tx
-                    .send(Activity::Response {
-                        text: text.to_string(),
-                    })
-                    .await;
-            }
+        if let Some(text) = output.text()
+            && !text.is_empty()
+            && !is_result
+        {
+            let _ = ctx
+                .activity_tx
+                .send(Activity::Response {
+                    text: text.to_string(),
+                })
+                .await;
         }
 
         wire::write_message(writer, &Response::Claude { output }).await?;
@@ -601,10 +602,10 @@ async fn handle_put_file_chunk<W: AsyncWrite + Unpin>(
         }
     };
 
-    if offset > 0 {
-        if let Err(e) = file.seek(std::io::SeekFrom::Start(offset)).await {
-            return send_error(writer, &format!("Failed to seek: {}", e)).await;
-        }
+    if offset > 0
+        && let Err(e) = file.seek(std::io::SeekFrom::Start(offset)).await
+    {
+        return send_error(writer, &format!("Failed to seek: {}", e)).await;
     }
 
     match file.write_all(&decoded).await {

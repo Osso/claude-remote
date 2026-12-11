@@ -22,7 +22,7 @@ impl ClaudeProcess {
     ) -> Result<(Self, mpsc::Receiver<ClaudeOutput>)> {
         let mut child = claude_command(session_id)
             .spawn()
-            .with_context(|| format!("Failed to spawn claude process. Is 'claude' in PATH?"))?;
+            .with_context(|| "Failed to spawn claude process. Is 'claude' in PATH?")?;
 
         let stdin = child.stdin.take().context("Failed to get stdin")?;
         let stdout = child.stdout.take().context("Failed to get stdout")?;

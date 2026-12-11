@@ -617,10 +617,10 @@ async fn exec(config: &Config, server_addr: &str, command: &str, cwd: Option<&st
             if !stderr.is_empty() {
                 eprint!("{}", stderr);
             }
-            if let Some(code) = exit_code {
-                if code != 0 {
-                    std::process::exit(code);
-                }
+            if let Some(code) = exit_code
+                && code != 0
+            {
+                std::process::exit(code);
             }
         }
         Response::Error { message } => {

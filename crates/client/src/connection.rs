@@ -5,7 +5,7 @@ use claude_remote_common::{CertManager, Config, Fingerprint};
 use claude_remote_protocol::wire;
 use rustls::pki_types::ServerName;
 use serde::{Serialize, de::DeserializeOwned};
-use std::path::PathBuf;
+use std::path::Path;
 use std::pin::Pin;
 use std::sync::Arc;
 use tofu_mtls::{AcceptAnyServerCert, KnownHosts, TofuVerification};
@@ -252,7 +252,7 @@ fn fingerprint_from_peer_certs(
 
 /// Verify server fingerprint using TOFU model
 fn verify_server(
-    known_hosts_path: &PathBuf,
+    known_hosts_path: &Path,
     server_addr: &str,
     actual_fingerprint: &Fingerprint,
 ) -> Result<ServerVerification> {

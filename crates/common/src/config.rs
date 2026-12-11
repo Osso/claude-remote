@@ -68,7 +68,7 @@ impl Default for ServerConfig {
 }
 
 /// Client configuration
-#[derive(Debug, Clone, Serialize, Deserialize)]
+#[derive(Debug, Clone, Default, Serialize, Deserialize)]
 pub struct ClientConfig {
     /// Default server to connect to
     #[serde(default)]
@@ -89,18 +89,15 @@ pub struct KnownServer {
     pub first_seen: Option<String>,
 }
 
-impl Default for ClientConfig {
-    fn default() -> Self {
-        Self {
-            default_server: None,
-            known_servers: HashMap::new(),
-        }
-    }
-}
-
 /// Configuration manager
 pub struct Config {
     config_dir: PathBuf,
+}
+
+impl Default for Config {
+    fn default() -> Self {
+        Self::new()
+    }
 }
 
 impl Config {
@@ -215,10 +212,12 @@ mod tests {
         let dir = TempDir::new().unwrap();
         let config = Config::with_dir(dir.path().to_path_buf());
 
-        let mut server = ServerConfig::default();
-        server.port = 8080;
-        server.listen_addr = "127.0.0.1".to_string();
-        server.claude_path = Some("/usr/bin/claude".to_string());
+        let mut server = ServerConfig {
+            port: 8080,
+            listen_addr: "127.0.0.1".to_string(),
+            claude_path: Some("/usr/bin/claude".to_string()),
+            ..Default::default()
+        };
         server.trusted_clients.insert(
             "abc123".to_string(),
             TrustedClient {
@@ -259,8 +258,10 @@ mod tests {
         let dir = TempDir::new().unwrap();
         let config = Config::with_dir(dir.path().to_path_buf());
 
-        let mut client = ClientConfig::default();
-        client.default_server = Some("server.example.com:7433".to_string());
+        let mut client = ClientConfig {
+            default_server: Some("server.example.com:7433".to_string()),
+            ..Default::default()
+        };
         client.known_servers.insert(
             "server.example.com:7433".to_string(),
             KnownServer {
@@ -428,8 +429,10 @@ mod tests {
         let dir = TempDir::new().unwrap();
         let config = Config::with_dir(dir.path().to_path_buf());
 
-        let mut server = ServerConfig::default();
-        server.port = 9999;
+        let server = ServerConfig {
+            port: 9999,
+            ..Default::default()
+        };
         config.save_server(&server).unwrap();
 
         let content = std::fs::read_to_string(dir.path().join("server.toml")).unwrap();
@@ -442,8 +445,10 @@ mod tests {
         let dir = TempDir::new().unwrap();
         let config = Config::with_dir(dir.path().to_path_buf());
 
-        let mut client = ClientConfig::default();
-        client.default_server = Some("myserver:7433".to_string());
+        let client = ClientConfig {
+            default_server: Some("myserver:7433".to_string()),
+            ..Default::default()
+        };
         config.save_client(&client).unwrap();
 
         let content = std::fs::read_to_string(dir.path().join("client.toml")).unwrap();

@@ -205,10 +205,10 @@ where
 {
     let (_, server_conn) = stream.get_ref();
 
-    if let Some(certs) = server_conn.peer_certificates() {
-        if let Some(cert) = certs.first() {
-            return Fingerprint::from_rustls_cert(cert);
-        }
+    if let Some(certs) = server_conn.peer_certificates()
+        && let Some(cert) = certs.first()
+    {
+        return Fingerprint::from_rustls_cert(cert);
     }
 
     // Fallback if no certificate (shouldn't happen with mandatory client auth)

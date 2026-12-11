@@ -150,10 +150,10 @@ impl ApprovalApp {
     fn log_activity(&mut self, activity: Activity) {
         match activity {
             Activity::Connected { fingerprint } => {
-                self.add_log("CONNECT", format!("{}", &fingerprint[..16]));
+                self.add_log("CONNECT", fingerprint[..16].to_string());
             }
             Activity::Disconnected { fingerprint } => {
-                self.add_log("DISCONNECT", format!("{}", &fingerprint[..16]));
+                self.add_log("DISCONNECT", fingerprint[..16].to_string());
             }
             Activity::Prompt {
                 fingerprint,
