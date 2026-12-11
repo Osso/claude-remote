@@ -22,8 +22,6 @@ ring = "0.17"
 rustls = { version = "0.23", default-features = false, features = ["std", "tls12", "ring"] }
 rustls-pemfile = "2"
 tokio-rustls = "0.26"
-rcgen = "0.13"
-x509-parser = "0.17"
 
 # Error handling
 thiserror = "2"
